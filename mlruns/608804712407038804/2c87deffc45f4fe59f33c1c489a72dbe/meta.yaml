@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/francisaroh/Documents/AI%20Projects/ML%20Churn%20Project/Modularized_ML_project/mlruns/608804712407038804/2c87deffc45f4fe59f33c1c489a72dbe/artifacts
+end_time: 1796992864673
+entry_point_name: ''
+experiment_id: '608804712407038804'
+lifecycle_stage: active
+run_id: 2c87deffc45f4fe59f33c1c489a72dbe
+run_name: intrigued-hawk-811
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1796992858343
+status: 3
+tags: []
+user_id: francisaroh

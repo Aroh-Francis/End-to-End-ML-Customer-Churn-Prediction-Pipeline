@@ -1,0 +1,16 @@
+.venv/
+venv/
+.git/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.gradio/
+.env
+
+
+data/processed/
+.gradio/
+.env
+mlruns1/
+mlruns2/
+mlruns_final/

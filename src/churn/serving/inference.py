@@ -38,15 +38,39 @@ def _load_model_and_features() -> tuple[object, list[str]]:
     )
 
     for run in runs:
-        model_artifacts = client.list_artifacts(run.info.run_id, "model")
-        if not any(Path(artifact.path).name == "MLmodel" for artifact in model_artifacts):
+        logged_models = client.search_logged_models(
+            experiment_ids=[run.info.experiment_id],
+            filter_string=(
+                f"source_run_id = '{run.info.run_id}' "
+                "AND name = 'model' AND status = 'READY'"
+            ),
+            max_results=1,
+        )
+        if not logged_models:
             continue
 
-        model = mlflow.pyfunc.load_model(f"runs:/{run.info.run_id}/model")
-        feature_path = mlflow.artifacts.download_artifacts(
-            run_id=run.info.run_id,
-            artifact_path="feature_columns.txt",
+        logged_model = logged_models[0]
+        model_path = (
+            MLRUNS_DIR
+            / run.info.experiment_id
+            / "models"
+            / logged_model.model_id
+            / "artifacts"
         )
+        if not (model_path / "MLmodel").is_file():
+            raise FileNotFoundError(f"MLflow model files not found: {model_path}")
+
+        feature_path = (
+            MLRUNS_DIR
+            / run.info.experiment_id
+            / run.info.run_id
+            / "artifacts"
+            / "feature_columns.txt"
+        )
+        if not feature_path.is_file():
+            raise FileNotFoundError(f"Model feature list not found: {feature_path}")
+
+        model = mlflow.pyfunc.load_model(str(model_path))
         with open(feature_path, encoding="utf-8") as feature_file:
             feature_columns = [
                 line.strip() for line in feature_file if line.strip()
@@ -54,7 +78,7 @@ def _load_model_and_features() -> tuple[object, list[str]]:
         return model, feature_columns
 
     raise FileNotFoundError(
-        f"No finished MLflow model found in {MLRUNS_DIR}. "
+        f"No finished MLflow run with a ready model found in {MLRUNS_DIR}. "
         "Run the training pipeline before starting predictions."
     )
 

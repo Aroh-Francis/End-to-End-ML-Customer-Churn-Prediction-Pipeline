@@ -12,7 +12,8 @@ uses the bundled Telco churn CSV, XGBoost, MLflow, FastAPI, and a Gradio UI.
 - `scripts/run_pipeline.py`: training, evaluation, and MLflow logging
 - `data/raw/`: bundled input dataset
 - `tests/`: focused data-validation tests
-- `artifacts/`, `data/processed/`, and `mlruns/`: generated local outputs
+- `mlruns/`: MLflow run metadata and model artifacts required for predictions
+- `artifacts/` and `data/processed/`: generated local outputs
 
 ## Setup
 
@@ -43,7 +44,8 @@ Training writes the processed CSV to `data/processed/`, feature metadata to
 
 ## Start the API and UI
 
-Train a model first, then start the combined FastAPI and Gradio application:
+Ensure `mlruns/` contains a finished model (train one if needed), then start
+the combined FastAPI and Gradio application:
 
 ```bash
 uvicorn churn.api.app:app --app-dir src --host 127.0.0.1 --port 8000
@@ -52,8 +54,20 @@ uvicorn churn.api.app:app --app-dir src --host 127.0.0.1 --port 8000
 - API documentation: <http://127.0.0.1:8000/docs>
 - Gradio interface: <http://127.0.0.1:8000/ui>
 
-The API loads the newest finished MLflow run containing a model and its
-`feature_columns.txt` artifact from this project's `mlruns/` directory.
+The API loads the newest finished MLflow model from `mlruns/` and uses its
+matching `feature_columns.txt` artifact. Keep `mlruns/` in the repository so
+the model is available when building or deploying from GitHub.
+
+## Run with Docker
+
+Build and run the image from the project root:
+
+```bash
+docker build -t telco-churn .
+docker run --rm -p 8000:8000 telco-churn
+```
+
+The Docker build includes `mlruns/`, which must contain a finished model run.
 
 ## Tests
 

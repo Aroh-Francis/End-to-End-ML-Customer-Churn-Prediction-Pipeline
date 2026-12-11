@@ -1,0 +1,10 @@
+artifact_location: file:///Users/francisaroh/Documents/AI%20Projects/ML%20Churn%20Project/Modularized_ML_project/mlruns/608804712407038804/models/m-31483a22b3904d058b93a81a3ceea5cb/artifacts
+creation_timestamp: 1796992859271
+experiment_id: '608804712407038804'
+last_updated_timestamp: 1796992864663
+model_id: m-31483a22b3904d058b93a81a3ceea5cb
+model_type: null
+name: model
+source_run_id: 2c87deffc45f4fe59f33c1c489a72dbe
+status: 2
+status_message: null
