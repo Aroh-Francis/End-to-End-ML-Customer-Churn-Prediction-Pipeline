@@ -1,0 +1,9 @@
+artifact_location: file:///Users/francisaroh/Documents/AI%20Projects/ML%20Churn%20Project/Modularized_ML_project/mlruns/532725017984827596
+creation_time: 1796962547454
+effective_trace_archival_retention: null
+experiment_id: '532725017984827596'
+last_update_time: 1796962547454
+lifecycle_stage: active
+name: Telco Churn
+trace_location: null
+workspace: default

@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/francisaroh/Documents/AI%20Projects/ML%20Churn%20Project/Modularized_ML_project/mlruns/140148176767614338/bf54b5ba894f4800add8245e9268d12a/artifacts
+end_time: 1796986473795
+entry_point_name: ''
+experiment_id: '140148176767614338'
+lifecycle_stage: active
+run_id: bf54b5ba894f4800add8245e9268d12a
+run_name: judicious-vole-48
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1796986473785
+status: 4
+tags: []
+user_id: francisaroh

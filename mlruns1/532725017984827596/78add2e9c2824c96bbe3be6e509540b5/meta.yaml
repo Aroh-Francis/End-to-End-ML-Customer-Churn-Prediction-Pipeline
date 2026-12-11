@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/francisaroh/Documents/AI%20Projects/ML%20Churn%20Project/Modularized_ML_project/mlruns/532725017984827596/78add2e9c2824c96bbe3be6e509540b5/artifacts
+end_time: 1796962557479
+entry_point_name: ''
+experiment_id: '532725017984827596'
+lifecycle_stage: active
+run_id: 78add2e9c2824c96bbe3be6e509540b5
+run_name: bouncy-grouse-289
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1796962547548
+status: 3
+tags: []
+user_id: francisaroh

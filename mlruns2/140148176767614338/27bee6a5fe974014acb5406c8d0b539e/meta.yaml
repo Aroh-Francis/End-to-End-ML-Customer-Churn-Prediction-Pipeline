@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/francisaroh/Documents/AI%20Projects/ML%20Churn%20Project/Modularized_ML_project/mlruns/140148176767614338/27bee6a5fe974014acb5406c8d0b539e/artifacts
+end_time: 1796986206066
+entry_point_name: ''
+experiment_id: '140148176767614338'
+lifecycle_stage: active
+run_id: 27bee6a5fe974014acb5406c8d0b539e
+run_name: grandiose-horse-660
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1796986206054
+status: 4
+tags: []
+user_id: francisaroh
