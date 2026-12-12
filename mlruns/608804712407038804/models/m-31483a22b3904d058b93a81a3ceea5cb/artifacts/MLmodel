@@ -1,0 +1,25 @@
+artifact_path: file:///Users/francisaroh/Documents/AI%20Projects/ML%20Churn%20Project/Modularized_ML_project/mlruns/608804712407038804/models/m-31483a22b3904d058b93a81a3ceea5cb/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.skops
+    predict_fn: predict
+    python_version: 3.11.18
+  sklearn:
+    code: null
+    pickled_model: model.skops
+    serialization_format: skops
+    sklearn_version: 1.9.1
+    skops_trusted_types:
+    - xgboost.core.Booster
+    - xgboost.sklearn.XGBClassifier
+mlflow_version: 3.18.1
+model_id: m-31483a22b3904d058b93a81a3ceea5cb
+model_size_bytes: 1394962
+model_uuid: m-31483a22b3904d058b93a81a3ceea5cb
+prompts: null
+run_id: 2c87deffc45f4fe59f33c1c489a72dbe
+utc_time_created: '2026-12-11 12:40:59.284852'
